@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Analyzer</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.container{
+    background:white;
+    padding:30px;
+    width:400px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+h1{
+    color:#222;
+    margin-bottom:20px;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    border:2px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#243b55;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#243b55;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#141e30;
+}
+
+#strength{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.progress{
+    width:100%;
+    height:12px;
+    background:#ddd;
+    border-radius:10px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    transition:0.4s;
+}
+
+.rules{
+    text-align:left;
+    margin-top:20px;
+}
+
+.rules li{
+    margin:8px 0;
+}
+
+#suggestion{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Password Strength Analyzer</h1>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <br>
+
+    <button onclick="checkPassword()">Analyze Password</button>
+
+    <div id="strength"></div>
+
+    <div class="progress">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <div id="suggestion"></div>
+
+    <div class="rules">
+        <h3>Password Requirements</h3>
+        <ul>
+            <li>Minimum 8 characters</li>
+            <li>Uppercase letters</li>
+            <li>Lowercase letters</li>
+            <li>Numbers</li>
+            <li>Special characters</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+function checkPassword(){
+
+    let password = document.getElementById("password").value;
+
+    let strength = document.getElementById("strength");
+    let suggestion = document.getElementById("suggestion");
+    let bar = document.getElementById("bar");
+
+    let score = 0;
+
+    // Length
+    if(password.length >= 8){
+        score++;
+    }
+
+    // Uppercase
+    if(/[A-Z]/.test(password)){
+        score++;
+    }
+
+    // Lowercase
+    if(/[a-z]/.test(password)){
+        score++;
+    }
+
+    // Number
+    if(/[0-9]/.test(password)){
+        score++;
+    }
+
+    // Special Character
+    if(/[!@#$%^&*(),.?":{}|<>]/.test(password)){
+        score++;
+    }
+
+    // Password Strength Result
+    if(score <= 2){
+        strength.innerHTML = "Weak Password";
+        strength.style.color = "red";
+
+        bar.style.width = "33%";
+        bar.style.background = "red";
+    }
+    else if(score <= 4){
+        strength.innerHTML = "Medium Password";
+        strength.style.color = "orange";
+
+        bar.style.width = "66%";
+        bar.style.background = "orange";
+    }
+    else{
+        strength.innerHTML = "Strong Password";
+        strength.style.color = "green";
+
+        bar.style.width = "100%";
+        bar.style.background = "green";
+    }
+
+    // Strong Password Suggestion
+    let random = Math.floor(Math.random() * 1000);
+
+    suggestion.innerHTML =
+    "Suggested Strong Password: " +
+    password + "@Secure" + random;
+}
+</script>
+
+</body>
+</html>
